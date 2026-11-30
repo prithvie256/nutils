@@ -41,7 +41,7 @@ It also relies on emulators if you want to play retro games. ngame supports thes
 - PSP
 - PS3
 
-Keep in mind that EACH of these platforms require unique software. Elaboration on that will be in the dependencies section way below.
+Keep in mind that EACH of these platforms require unique software. Elaboration on that will be in the "Dependencies" section way below.
 
 **Bonus:** fd follows a .fdignore file that ngame sets up so that unnecessary files like save files that get generated in the same folders
 as your games don't get included in the interface.
@@ -67,6 +67,9 @@ ngame has many uses, such as:
 - `ngame random` - Picks and runs a random game from the supported list.
 
 Elaboration on `ngame random`'s supported list: It is basically every platform except for Native and Windows.
+
+**BONUS:** As of now, there is also one environment variable for ngame which is LS. It takes either 0 or 1, and enabling it tells ngame to use the "Main" profile from lsfg-vk.
+**Heads up:** This variable **REQUIRES** you to own Lossless Scaling from Steam, and you should have a profile called "Main".
 
 ### Setup
 
@@ -182,7 +185,7 @@ Here is the FULL dependency list for ngame:
 
 From You:
 
-Read the `Setup` section in this page to find out what you need to provide to have the full ngame experience.
+Read the "Setup" section in this page to find out what you need to provide to have the full ngame experience.
 
 From Steam:
 
@@ -213,6 +216,8 @@ From Pacman/AUR:
 - pcsx2
 - ppsspp
 - rpcs3-bin
+
+For the `LS` environment variable to work (read the "Usage" section), you MUST also own Lossless Scaling, have lsfg-vk installed and have a profile named "Main" handy.
 
 ### Compatibility
 
