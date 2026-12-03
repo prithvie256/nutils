@@ -2,6 +2,13 @@
 
 current_dir=$(pwd)
 
+data="$HOME/nutils-data"
+[[ -f "$HOME/.config/nutils/env.conf" ]] && source "$HOME/.config/nutils/env.conf"
+
+ngit_data="$data/ngit"
+
+mkdir -p "$ngit_data"
+
 red() {
   echo -e "\033[31m$1\033[0m"
 }
@@ -31,7 +38,7 @@ check_for_git() {
 }
 
 ngit_setup() {
-  if [[ ! -f ~/.ssh/id_ed25519.pub ]]; then
+  if [[ ! -f "$ngit_data/setup_done.txt" ]]; then
     blue "Welcome to the ngit setup process! You'll be asked exactly 2 questions."
     sleep 1
     echo
@@ -46,15 +53,23 @@ ngit_setup() {
     git config --global --replace-all user.email "$email"
     echo
 
+    yellow "What do you want your initialized Git branches to be named by default? I'd recommend 'main' since it's the most widely used. \n"
+    read init_branch
+    git config --global init.defaultBranch "$init_branch"
+    echo
+
     printf "\n" | ssh-keygen -t ed25519 -C "$email" &>/dev/null
 
     ssh_key_pub="$(cat ~/.ssh/id_ed25519.pub)"
-    green "Setup complete! One more thing, and this HAS to be manual because the tool can't do it for you, go to your account's settings (GitHub or GitLab) and input: \n$ssh_key_pub"
+    green "Setup complete! One more thing, and this HAS to be manual because the tool can't do it for you, go to your account's settings (GitHub and/or GitLab) and input: \n$ssh_key_pub"
     echo
-    echo "Don't worry, this is your public SSH key. Also, if you want to see the key later on, just do cat ~/.ssh/id_ed25519.pub."
+    blue "Don't worry, this is your public SSH key. Also, if you want to see the key later on, just do cat ~/.ssh/id_ed25519.pub."
+    echo
     sleep 10
+
+    touch "$ngit_data/setup_done.txt"
   else
-    echo "ngit is already set up!"
+    red "ngit is already set up!"
     sleep 1
     clear
   fi

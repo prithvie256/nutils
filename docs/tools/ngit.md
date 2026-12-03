@@ -8,7 +8,7 @@ ngit has 2 workflows:
 
 1. One-Time Setup
 
-- `ngit setup` walks you through setting your local Git username and email. Then, it generates an SSH key for you and guides you through setting it up.
+- `ngit setup` walks you through setting your local Git username, email, and default initialized branch name. Then, it generates an SSH key for you and guides you through setting it up.
 - `ngit init` initializes a new repository in whichever folder you are in, asks you for your repo host of choice (GitHub, GitLab, or both) and sets up remotes based on that.
 
 2. Daily Routine
