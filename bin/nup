@@ -131,7 +131,6 @@ nup_paths() {
 
   for i in "$nup_data/paths"/**/*.conf; do
     [[ ! -f "$i" ]] && continue
-    filedir="$(cd -- "$(dirname -- "$i")" && pwd)"
   
     echo
     blue "Sourcing $i..."

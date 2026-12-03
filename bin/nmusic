@@ -47,7 +47,7 @@ nmusic_download() {
       alt_slash="$(printf '\u29f8')"
       safe_song="${song//\//$alt_slash}"
       
-      if [[ "$filename" == "$safe_song.*" ]]; then
+      if [[ "$filename" == "$safe_song."* ]]; then
         pink "$song already exists!"
         echo
         found=1
