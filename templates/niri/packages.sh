@@ -53,7 +53,7 @@ packages=(
   "wl-clipboard"
   "bluetuith-bin" "cachyos-downgrade-git"
   "ttf-jetbrains-mono-nerd" "noto-fonts-emoji" "noto-fonts-cjk"
-  "brightnessctl" "grim" "slurp" "swappy" "nwg-look"
+  "brightnessctl" "grim" "slurp" "swappy"
   "p7zip" "aria2"
   "xorg-xwayland" "xwayland-satellite"
   "helix" "fastfetch" "openssh"
