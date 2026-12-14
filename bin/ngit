@@ -152,7 +152,8 @@ case "$1" in
     yellow "Type in your commit message: \n"
     read message
     git commit -m "$message" >/dev/null
-    echo "Message committed!"
+    echo
+    green "Message committed!"
     echo
     ;;
 
