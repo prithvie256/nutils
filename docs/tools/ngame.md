@@ -34,6 +34,7 @@ It also relies on emulators if you want to play retro games. ngame supports thes
 - 3DS
 - Wii U
 - Switch
+- Switch 2
 - Genesis
 - Dreamcast
 - PS1
@@ -79,7 +80,7 @@ Native games reside in `~/nutils-data/ngame/games/native`.
 
 Windows games reside in `~/nutils-data/ngame/games/windows`.
 
-For Windows games, Proton Experimental from Steam is **NEEDED**.
+For Windows games, Proton GE installed for Steam is **NEEDED**.
 
 If you want to play Doom, Doom 3, Quake, Quake 2 or Quake 3 and their mods, you can put their corresponding folders in their respective directories in:
 
@@ -92,6 +93,7 @@ For most gamers, installing the dependencies will be enough to play games. But, 
 - PS1 Games
 - PS2 Games
 - Switch Games
+- Switch 2 Games
 
 Then you'll need to provide both BIOS and executable files depending on the platform. For example:
 
@@ -156,10 +158,14 @@ Then, in PCSX2, go to Settings > BIOS, hit browse at the top, select the folder 
 
 5. Switch
 
-Eden needs some manual setup, so here's some help:
+Lichii needs some manual setup, so here's some help:
 
-- Grab a firmware zip/folder for Eden, and install it by opening the app, then clicking Tools > Install Firmware > From Zip (or From Folder if you got a folder) and choose your firmware.
-- From that same Tools drop down, pick Install Decrypted Keys to install your prod.keys file. Repeat for title.keys if you have it.
+- Grab a firmware zip/folder for Lichii, and install it by opening the app, then clicking the 3 dots at the top right > Tools > Install Firmware > From Zip (or From Folder if you got a folder) and choose your firmware.
+- From that same Tools drop down, pick Install Decryption Keys to install your prod.keys file. Repeat for title.keys if you have it.
+
+6. Switch 2
+
+Lichii runs both Switch 1 and Switch 2 games, so you don't have to do anything if you've already set up firmware and decryption keys. If not, just follow the steps above.
 
 And you're done!
 

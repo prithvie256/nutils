@@ -10,7 +10,7 @@ ngame_data="$data/ngame"
 mkdir -p "$ngame_data"
 
 proton_env="$ngame_data/environments/proton"
-proton="$HOME/.steam/steam/steamapps/common/Proton - Experimental/proton"
+proton=$( ls -v "$HOME/.steam/root/compatibilitytools.d/"GE-Proton*/proton 2>/dev/null | tail -n 1)
 steamrt4="$HOME/.steam/steam/steamapps/common/SteamLinuxRuntime_4/run"
 
 emulators_folder="$ngame_data/emulators"
@@ -28,7 +28,7 @@ duckstation_exe="$duckstation/duckstation.AppImage"
 
 pcsx2="$emulators_folder/pcsx2"
 
-eden="$emulators_folder/eden"
+lichii="$emulators_folder/lichii"
 
 games_folder="$ngame_data/games"
 ports="$games_folder/ports"
@@ -56,6 +56,7 @@ wii="$emulated/wii"
 n3ds="$emulated/3ds"
 wiiu="$emulated/wiiu"
 switch="$emulated/switch"
+switch2="$emulated/switch2"
 genesis="$emulated/genesis"
 dreamcast="$emulated/dreamcast"
 ps1="$emulated/ps1"
@@ -69,9 +70,9 @@ folders=(
   "$jgenesis/bios"
   "$duckstation/bios"
   "$pcsx2/bios"
-  "$eden/keys"
-  "$eden/updates"
-  "$eden/dlcs"
+  "$lichii/keys"
+  "$lichii/updates"
+  "$lichii/dlcs"
   "$native"
   "$windows"
   "$doom/iwads"
@@ -109,18 +110,20 @@ emu_games_patch=(
 )
 
 emu_games=(
-  "${emu_games_patch[@]}"
   "$wiiu"
   "$switch"
+  "$switch2"
 )
 
-for d in "${folder_games[@]}" "${special_games[@]}"; do
+for d in "${folder_games[@]}" "${special_games[@]}" "${emu_games[@]}"; do
   folders+=("$d")
 done
 
 for d in "${emu_games_patch[@]}"; do
   folders+=("$d"/roms "$d"/hacks)
 done
+
+emu_games+=("${emu_games_patch[@]}")
 
 desktop_blacklist=(
   "steam"
@@ -137,8 +140,6 @@ desktop_blacklist=(
 pick=0
 
 launch_vars=(
-  LD_PRELOAD=/usr/lib/libSDL3.so
-  SDL_VIDEO_DRIVER=x11
   __NV_PRIME_RENDER_OFFLOAD=1
   __GLX_VENDOR_LIBRARY_NAME=mesa
   __VK_LAYER_NV_optimus=NVIDIA_only
@@ -289,8 +290,8 @@ ngame_run() {
       detach cemu -f -g "$file" "$@"
       ;;
 
-    "$switch"/*)
-      detach eden -f -g "$file" "$@"
+    "$switch"/*|"$switch2"/*)
+      detach lichii -f -g "$file" "$@"
       ;;
 
     "$genesis"/*)
@@ -442,6 +443,7 @@ platform_list_partial() {
     echo "3DS"
     echo "Wii U"
     echo "Switch"
+    echo "Switch 2"
     echo "Genesis"
     echo "Dreamcast"
     echo "PS1"
@@ -480,6 +482,7 @@ platform_case_partial() {
     "3DS") game_dir="$n3ds" ;;
     "Wii U") game_dir="$wiiu" ;;
     "Switch") game_dir="$switch" ;;
+    "Switch 2") game_dir="$switch2" ;;
     "Genesis") game_dir="$genesis" ;;
     "Dreamcast") game_dir="$dreamcast" ;;
     "PS1") game_dir="$ps1" ;;
@@ -495,7 +498,7 @@ resolve_platform_type() {
       game_type="$( { echo -e "ROM(s)\troms"; echo -e "Hack(s)\thacks"; } | ngame_fzf two)"
       ;;
 
-    "Switch")
+    "Switch"|"Switch 2")
       game_type="$( { echo -e "ROM(s)\t"; echo -e "Update(s)\tupdates"; echo -e "DLC(s)\tdlcs"; } | ngame_fzf two)"
       ;;
 
@@ -710,7 +713,7 @@ ngame_help() {
   echo
   blue "Platforms:"
   cyan " Native, Steam, Windows, Doom, Doom 3, Quake 1-3, Arcade, NES, Game Boy, SNES,"
-  cyan " N64, GBC, GBA, GameCube, NDS, Wii, 3DS, Wii U, Switch, Genesis, Dreamcast,"
+  cyan " N64, GBC, GBA, GameCube, NDS, Wii, 3DS, Wii U, Switch, Switch 2, Genesis, Dreamcast,"
   cyan " PS1, PS2, PSP, PS3"
   echo
 }
