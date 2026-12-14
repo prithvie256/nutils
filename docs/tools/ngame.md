@@ -165,7 +165,7 @@ Lichii needs some manual setup, so here's some help:
 
 6. Switch 2
 
-Lichii runs both Switch 1 and Switch 2 games, so you don't have to do anything if you've already set up firmware and decryption keys. If not, just follow the steps above.
+Lichii runs both Switch 1 and Switch 2 games, so you don't have to do anything if you've already set up the firmware and decryption keys. If not, just follow the steps above.
 
 And you're done!
 
