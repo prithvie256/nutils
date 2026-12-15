@@ -72,7 +72,7 @@ ngame_deps=(
   "fuse2"
   "steam" "uzdoom" "dhewm3" "ironwail" "yamagi-quake2" "quake3e-git"
   "mame" "mgba-qt" "snes9x-gtk" "simple64" "dolphin-emu" "melonds"
-  "azahar-appimage-wayland" "cemu-bin" "eden-bin"
+  "azahar-appimage-wayland" "cemu-bin" "lichii-bin"
   "flycast-bin" "pcsx2" "ppsspp" "rpcs3-bin"
 )
 

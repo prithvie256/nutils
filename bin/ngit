@@ -150,7 +150,7 @@ case "$1" in
   commit)
     check_for_git
     yellow "Type in your commit message: \n"
-    read message
+    read -er message
     git commit -m "$message" >/dev/null
     echo
     green "Message committed!"
