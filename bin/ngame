@@ -10,7 +10,7 @@ ngame_data="$data/ngame"
 mkdir -p "$ngame_data"
 
 proton_env="$ngame_data/environments/proton"
-proton=$( ls -v "$HOME/.steam/root/compatibilitytools.d/"GE-Proton*/proton 2>/dev/null | tail -n 1)
+proton=$(ls -v "$HOME/.steam/root/compatibilitytools.d/"GE-Proton*/proton 2>/dev/null | tail -n 1)
 steamrt4="$HOME/.steam/steam/steamapps/common/SteamLinuxRuntime_4/run"
 
 emulators_folder="$ngame_data/emulators"
