@@ -192,10 +192,10 @@ Here is the FULL dependency list for ngame:
 From You:
 
 Read the "Setup" section in this page to find out what you need to provide to have the full ngame experience.
+Also, get Proton GE to run any Windows app or game. Doesn't matter where you get it from, as long as it's installed for Steam.
 
 From Steam:
 
-- Proton Experimental
 - Steam Linux Runtime 4.0
 
 From Pacman/AUR:

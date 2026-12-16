@@ -26,7 +26,7 @@ case "$1" in
 esac
 
 proton_env="$HOME/nutils-data/ngame/environments/proton"
-proton="$HOME/.steam/steam/steamapps/common/Proton - Experimental/proton"
+proton=$(ls -v "$HOME/.steam/root/compatibilitytools.d/"GE-Proton*/proton 2>/dev/null | tail -n 1)
 steamrt4="$HOME/.steam/steam/steamapps/common/SteamLinuxRuntime_4/run"
 
 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam" STEAM_COMPAT_DATA_PATH="$proton_env" "$steamrt4" -- "$proton" run "$@"
