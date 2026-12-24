@@ -41,6 +41,7 @@ It also relies on emulators if you want to play retro games. ngame supports thes
 - PS2
 - PSP
 - PS3
+- Xbox 360
 
 Keep in mind that EACH of these platforms require unique software. Elaboration on that will be in the "Dependencies" section way below.
 
@@ -106,7 +107,7 @@ You'll need to provide the MesenCE executable yourself. You can grab it from:
 You'll need to extract it, and move the executable file into `~/nutils-data/ngame/emulators/mesen`,
 make sure to name the file simply as `mesen`.
 
-After that, if you want to play exclusive Japanese Famicom games, you have to provide the `disksys.rom` yourself.
+After that, if you want to play exclusive Japanese Famicom games, you have to provide the `disksys.rom` file yourself.
 Put the file in `~/nutils-data/ngame/emulators/mesen/bios`. Then, in Mesen, go to
 Settings > Emulation, click on the Firmwares tab, and hit select on the FDS BIOS path, and point it to the
 folder the `disksys.rom` is in.  

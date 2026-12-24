@@ -63,6 +63,7 @@ ps1="$emulated/ps1"
 ps2="$emulated/ps2"
 psp="$emulated/psp"
 ps3="$emulated/ps3"
+xbox360="$emulated/xbox360"
 
 folders=(
   "$mame/bios"
@@ -85,6 +86,7 @@ folder_games=(
   "$quake2"
   "$quake3"
   "$ps3"
+  "$xbox360"
 )
 
 special_games=(
@@ -315,7 +317,19 @@ ngame_run() {
       ;;
 
     "$ps3"/*)
-      detach rpcs3 --fullscreen --no-gui "$file/PS3_GAME/USRDIR/EBOOT.BIN" "$@"
+      if [[ -f "$file" ]]; then
+        detach rpcs3 --fullscreen --no-gui "$file" "$@"
+      else
+        detach rpcs3 --fullscreen --no-gui "$file/PS3_GAME/USRDIR/EBOOT.BIN" "$@"
+      fi
+      ;;
+
+    "$xbox360"/*)
+      if [[ -f "$file" ]]; then
+        detach xenia-canary-bin "$file" --fullscreen "$@"
+      else
+        detach xenia-canary-bin "$file/default.xex" --fullscreen "$@"
+      fi
       ;;
       
     *)
@@ -450,6 +464,7 @@ platform_list_partial() {
     echo "PS2"
     echo "PSP"
     echo "PS3"
+    echo "Xbox 360"
   } 2>/dev/null
 }
 
@@ -489,6 +504,7 @@ platform_case_partial() {
     "PS2") game_dir="$ps2" ;;
     "PSP") game_dir="$psp" ;;
     "PS3") game_dir="$ps3" ;;
+    "Xbox 360") game_dir="$xbox360" ;;
   esac
 }
 
@@ -673,7 +689,7 @@ picker() {
         break
         ;;
 
-      "PS3")
+      "PS3"|"Xbox 360")
         game_entries() { folder_list "$game_dir"; }
         game_sort folder_list "$game_dir" || continue
         [[ "$game" == "Random" ]] && random
@@ -714,7 +730,7 @@ ngame_help() {
   blue "Platforms:"
   cyan " Native, Steam, Windows, Doom, Doom 3, Quake 1-3, Arcade, NES, Game Boy, SNES,"
   cyan " N64, GBC, GBA, GameCube, NDS, Wii, 3DS, Wii U, Switch, Switch 2, Genesis, Dreamcast,"
-  cyan " PS1, PS2, PSP, PS3"
+  cyan " PS1, PS2, PSP, PS3, Xbox 360"
   echo
 }
 
