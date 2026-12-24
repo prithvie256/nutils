@@ -188,7 +188,8 @@ detach() {
   cmd=("-f" "env" "${launch_vars[@]}")
 
   if [[ "$pick" == 1 ]]; then
-    setsid "${cmd[@]}" "$@" &>/dev/null
+    rm "$ngame_data/log.txt"
+    setsid "${cmd[@]}" "$@" &>"$ngame_data/log.txt"
   else
     setsid "${cmd[@]}" "$@"
   fi
@@ -624,6 +625,8 @@ picker() {
           [[ -d "$quake2/$game" ]] && ngame_run quake2 "$game" && break 2
           [[ -d "$quake3/$game" ]] && ngame_run quake3 "$game" && break 2
           [[ -f "$arcade/$game.zip" ]] && ngame_run arcade "$game" && break 2
+          [[ -e "$ps3/$game" ]] && ngame_run "$ps3/$game" && break 2
+          [[ -e "$xbox360/$game" ]] && ngame_run "$xbox360/$game" && break 2
          
           break
         done

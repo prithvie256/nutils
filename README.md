@@ -73,12 +73,12 @@ Once you're there, create a file called `env.conf`, and in there, create a varia
 
 **[ndl](./docs/tools/ndl.md)**
 
-#### The Workflow
+#### The Workflows
 
 **[Paths](./docs/workflow/paths.md)**
 
 **[Modules](./docs/workflow/modules.md)**
 
-#### Misc
+#### Miscellaneous
 
 **[To-Do](./docs/misc/todo.md)**
