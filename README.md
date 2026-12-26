@@ -63,6 +63,8 @@ Once you're there, create a file called `env.conf`, and in there, create a varia
 
 **[nproton](./docs/tools/nproton.md)**
 
+**[nrun](./docs/tools/nrun.md)**
+
 **[ncat](./docs/tools/ncat.md)**
 
 **[ncopy](./docs/tools/ncopy.md)**
