@@ -202,6 +202,7 @@ From Steam:
 From Pacman/AUR:
 
 - steam (Needed to run Windows games with Proton and, obviously, Steam games.)
+- aurora-bin (Optional, requires some manual setup but is a MUCH nicer Steam client than the official one.)
 - fd
 - fzf
 - fuse2

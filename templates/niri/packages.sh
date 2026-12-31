@@ -29,17 +29,17 @@ if lspci | grep -iE "vga|3d|display" | grep -i "intel" &>/dev/null; then
 fi
 
 essentials=(
-  "base" "bash" "base-devel" "cmake" "cachyos-hooks" "cachyos-keyring"
+  "base" "bash" "base-devel" "cachyos-hooks" "cachyos-keyring"
   "cachyos-mirrorlist" "cachyos-settings" "cachyos-v3-mirrorlist" "cachyos-v4-mirrorlist" "device-mapper"
   "diffutils" "dosfstools" "e2fsprogs" "efibootmgr" "exfatprogs" "xfsprogs"
-  "inetutils" "iwd" "less" "linux-cachyos" "linux-cachyos-headers"
+  "inetutils" "less" "linux-cachyos" "linux-cachyos-headers"
   "linux-firmware" "mkinitcpio" "networkmanager"  "python"
   "sof-firmware" "sudo" "systemd-boot-manager" "usbutils"
   "which" "pipewire" "pipewire-alsa" "pipewire-pulse" "wireplumber"
   "lib32-vulkan-icd-loader" "vulkan-icd-loader"
   "egl-wayland" "logrotate" "gst-plugin-va"
-  "7zip" "perl" "texinfo" "lsb-release" "lib32-llvm-libs" "llvm-libs" "cryptsetup"
-  "dnsmasq" "wpa_supplicant" "glfw" "xdg-desktop-portal" "xdg-desktop-portal-gnome"
+  "perl" "texinfo" "lsb-release" "lib32-llvm-libs" "llvm-libs" "cryptsetup"
+  "wpa_supplicant" "glfw" "xdg-desktop-portal" "xdg-desktop-portal-gnome"
   "qt6-wayland" "qt5-wayland" "vlc" "opusfile"
 )
 
@@ -54,7 +54,7 @@ packages=(
   "bluetuith-bin" "cachyos-downgrade-git"
   "ttf-jetbrains-mono-nerd" "noto-fonts-emoji" "noto-fonts-cjk"
   "brightnessctl" "grim" "slurp" "swappy"
-  "p7zip" "aria2"
+  "7zip" "aria2"
   "xorg-xwayland" "xwayland-satellite"
   "helix" "fastfetch" "openssh"
   "fsel-bin" "zen-browser-bin"

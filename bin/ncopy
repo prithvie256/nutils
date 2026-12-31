@@ -25,4 +25,4 @@ case "$1" in
     ;;
 esac
 
-"$@" | wl-copy
+"$@" | wl-copy || "$@" | xclip -sel clip

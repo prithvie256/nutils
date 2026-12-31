@@ -201,7 +201,7 @@ ngame_run() {
     sleep 0.1
     return
   elif [[ "$1" =~ ^[0-9]+$ ]]; then
-    detach steam -silent -applaunch "$@"
+    detach aurora steam://rungameid/"$@" || detach steam -silent -applaunch "$@"
     sleep 0.1
     return
   fi
