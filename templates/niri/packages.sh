@@ -40,7 +40,7 @@ essentials=(
   "egl-wayland" "logrotate" "gst-plugin-va"
   "perl" "texinfo" "lsb-release" "lib32-llvm-libs" "llvm-libs" "cryptsetup"
   "wpa_supplicant" "glfw" "xdg-desktop-portal" "xdg-desktop-portal-gnome"
-  "qt6-wayland" "qt5-wayland" "vlc" "opusfile"
+  "qt6-wayland" "qt5-wayland" "mpv" "opusfile"
 )
 
 essentials+=(
@@ -59,6 +59,7 @@ packages=(
   "helix" "fastfetch" "openssh"
   "fsel-bin" "zen-browser-bin"
   "bibata-cursor-theme-bin"
+  "mako"
 )
 
 games=(
@@ -73,9 +74,9 @@ ngame_deps=(
   "steam" "uzdoom" "dhewm3" "ironwail" "yamagi-quake2" "quake3e-git"
   "mame" "mgba-qt" "snes9x-gtk" "simple64" "dolphin-emu" "melonds"
   "azahar-appimage-wayland" "cemu-bin" "lichii-bin"
-  "flycast-bin" "pcsx2" "ppsspp" "rpcs3-bin"
+  "flycast-bin" "pcsx2" "ppsspp" "rpcs3-bin" "xenia-canary-bin"
 )
 
 nmusic_deps=(
-  "yt-dlp" "mpv"
+  "yt-dlp"
 )

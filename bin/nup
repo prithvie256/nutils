@@ -140,7 +140,7 @@ nup_paths() {
     cyan "Target file: $target_file"
     cyan "Destination: $destination"
   
-    mkdir -p "$(dirname "$destination")"
+    sudo mkdir -p "$(dirname "$destination")"
     sudo cp -f "$target_file" "$destination"
     echo
   done

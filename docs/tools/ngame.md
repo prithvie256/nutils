@@ -219,11 +219,12 @@ From Pacman/AUR:
 - melonds
 - azahar-appimage-wayland
 - cemu-bin
-- eden-bin
+- lichii-bin
 - flycast-bin
 - pcsx2
 - ppsspp
 - rpcs3-bin
+- xenia-canary-bin
 
 For the `LS` environment variable to work (read the "Usage" section), you MUST also own Lossless Scaling, have lsfg-vk installed and have a profile named "Main" handy.
 
